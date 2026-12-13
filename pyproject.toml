@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triage-copilot"
+version = "0.1.0"
+description = "Multi-agent Apache JIRA issue triage copilot"
+requires-python = ">=3.11"
+
+[project.scripts]
+triage = "triage_copilot.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

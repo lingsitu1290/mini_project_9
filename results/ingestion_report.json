@@ -1,0 +1,41 @@
+{
+  "files": {
+    "issues": {
+      "rows": 265443,
+      "valid": 265154,
+      "invalid": 289,
+      "valid_pct": 99.891,
+      "sample_errors": [
+        "SPARK-389:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type",
+        "SPARK-436:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type",
+        "SPARK-422:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type",
+        "SPARK-333:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type",
+        "SPARK-489:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type"
+      ],
+      "duplicates_dropped": 1987
+    },
+    "changelog": {
+      "rows": 1314921,
+      "valid": 1314921,
+      "invalid": 0,
+      "valid_pct": 100.0,
+      "sample_errors": []
+    },
+    "issuelinks": {
+      "rows": 131302,
+      "valid": 131302,
+      "invalid": 0,
+      "valid_pct": 100.0,
+      "sample_errors": []
+    },
+    "comments": {
+      "rows": 1612302,
+      "valid": 1612302,
+      "invalid": 0,
+      "valid_pct": 100.0,
+      "sample_errors": []
+    }
+  },
+  "components_rebuilt_for": 25555,
+  "seconds": 182.7
+}

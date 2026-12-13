@@ -1,0 +1,157 @@
+{
+  "n_descriptions": 210,
+  "error_extraction": {
+    "dev": {
+      "precision": 0.9466,
+      "type_recall": 0.8926,
+      "tp": 124,
+      "fp": 7,
+      "fn_types": 13,
+      "tp_types": 108
+    },
+    "test": {
+      "precision": 0.9769,
+      "type_recall": 0.8881,
+      "tp": 127,
+      "fp": 3,
+      "fn_types": 15,
+      "tp_types": 119
+    },
+    "all": {
+      "precision": 0.9617,
+      "type_recall": 0.8902,
+      "tp": 251,
+      "fp": 10,
+      "fn_types": 28,
+      "tp_types": 227
+    }
+  },
+  "stack_trace_detection": {
+    "dev": {
+      "precision": 1.0,
+      "recall": 0.9818,
+      "f1": 0.9908,
+      "tp": 54,
+      "fp": 0,
+      "fn": 1
+    },
+    "test": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 65,
+      "fp": 0,
+      "fn": 0
+    },
+    "all": {
+      "precision": 1.0,
+      "recall": 0.9917,
+      "f1": 0.9958,
+      "tp": 119,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "comment_mining": {
+    "dev": {
+      "root_cause": {
+        "precision": 0.7429,
+        "recall": 0.7429,
+        "f1": 0.7429,
+        "tp": 26,
+        "fp": 9,
+        "fn": 9
+      },
+      "fix": {
+        "precision": 0.9,
+        "recall": 0.2093,
+        "f1": 0.3396,
+        "tp": 9,
+        "fp": 1,
+        "fn": 34
+      },
+      "n": 70
+    },
+    "test": {
+      "root_cause": {
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1": 0.6154,
+        "tp": 20,
+        "fp": 5,
+        "fn": 20
+      },
+      "fix": {
+        "precision": 0.8,
+        "recall": 0.2105,
+        "f1": 0.3333,
+        "tp": 8,
+        "fp": 2,
+        "fn": 30
+      },
+      "n": 69
+    },
+    "all": {
+      "root_cause": {
+        "precision": 0.7667,
+        "recall": 0.6133,
+        "f1": 0.6815,
+        "tp": 46,
+        "fp": 14,
+        "fn": 29
+      },
+      "fix": {
+        "precision": 0.85,
+        "recall": 0.2099,
+        "f1": 0.3366,
+        "tp": 17,
+        "fp": 3,
+        "fn": 64
+      },
+      "n": 139
+    }
+  },
+  "comment_sample_note": "stratified: 60 flagged, 50 hard negatives with causal words, 30 random unflagged (precision is per flagged comment)",
+  "false_positive_items": [
+    {
+      "key": "HIVE-19964",
+      "item": "CODE: return code 1"
+    },
+    {
+      "key": "AMBARI-24207",
+      "item": "CODE: exit code 1"
+    },
+    {
+      "key": "HADOOP-15597",
+      "item": "RuntimeException"
+    },
+    {
+      "key": "FLINK-11036",
+      "item": "NoSuchMethodError: [0-9a-f]{6,}:[0-9a-f]{6,}hello-there-42"
+    },
+    {
+      "key": "KAFKA-185",
+      "item": "IllegalStateException"
+    },
+    {
+      "key": "KAFKA-185",
+      "item": "InvalidMessageSizeException"
+    },
+    {
+      "key": "KAFKA-185",
+      "item": "NoSuchElementException"
+    },
+    {
+      "key": "KAFKA-185",
+      "item": "UnknownCodecException"
+    },
+    {
+      "key": "HIVE-24411",
+      "item": "OutOfMemoryError"
+    },
+    {
+      "key": "IGNITE-19653",
+      "item": "NullReferenceException"
+    }
+  ]
+}

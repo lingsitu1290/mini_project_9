@@ -1,0 +1,92 @@
+{
+  "SPARK": {
+    "bug rate (inverted)": 0.818,
+    "resolution speed": 0.98,
+    "classification accuracy": 0.9167,
+    "KB coverage": 0.257,
+    "fix rate": 0.602,
+    "n_issues": 3676,
+    "n_bugs": 668
+  },
+  "FLINK": {
+    "bug rate (inverted)": 0.629,
+    "resolution speed": 0.943,
+    "classification accuracy": 0.9167,
+    "KB coverage": 0.219,
+    "fix rate": 0.413,
+    "n_issues": 2698,
+    "n_bugs": 1000
+  },
+  "HBASE": {
+    "bug rate (inverted)": 0.648,
+    "resolution speed": 0.904,
+    "classification accuracy": 0.8333,
+    "KB coverage": 0.235,
+    "fix rate": 0.623,
+    "n_issues": 670,
+    "n_bugs": 236
+  },
+  "HIVE": {
+    "bug rate (inverted)": 0.633,
+    "resolution speed": 0.872,
+    "classification accuracy": 0.8333,
+    "KB coverage": 0.286,
+    "fix rate": 0.509,
+    "n_issues": 637,
+    "n_bugs": 234
+  },
+  "AMBARI": {
+    "bug rate (inverted)": 0.575,
+    "resolution speed": 0.98,
+    "classification accuracy": 0.9583,
+    "KB coverage": 0.533,
+    "fix rate": 0.376,
+    "n_issues": 200,
+    "n_bugs": 85
+  },
+  "IGNITE": {
+    "bug rate (inverted)": 0.678,
+    "resolution speed": 0.909,
+    "classification accuracy": 0.9167,
+    "KB coverage": 0.255,
+    "fix rate": 0.642,
+    "n_issues": 2428,
+    "n_bugs": 783
+  },
+  "CASSANDRA": {
+    "bug rate (inverted)": 0.483,
+    "resolution speed": 0.89,
+    "classification accuracy": 0.7917,
+    "KB coverage": 0.152,
+    "fix rate": 0.575,
+    "n_issues": 751,
+    "n_bugs": 388
+  },
+  "HADOOP": {
+    "bug rate (inverted)": 0.795,
+    "resolution speed": 0.913,
+    "classification accuracy": 0.875,
+    "KB coverage": 0.136,
+    "fix rate": 0.613,
+    "n_issues": 302,
+    "n_bugs": 62
+  },
+  "HDFS": {
+    "bug rate (inverted)": 0.699,
+    "resolution speed": 0.912,
+    "classification accuracy": 0.9167,
+    "KB coverage": 0.308,
+    "fix rate": 0.398,
+    "n_issues": 326,
+    "n_bugs": 98
+  },
+  "KAFKA": {
+    "bug rate (inverted)": 0.694,
+    "resolution speed": 0.87,
+    "classification accuracy": 0.75,
+    "KB coverage": 0.247,
+    "fix rate": 0.569,
+    "n_issues": 1867,
+    "n_bugs": 571
+  }
+}

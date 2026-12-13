@@ -1,0 +1,10 @@
+issues validated: 263,167/265,443 (5s)
+issues loaded (23s)
+transitions loaded: 1,314,921 (46s)
+links loaded: 131,302 (48s)
+comments validated: 1,612,302 (64s)
+comments loaded: 1,586,750 (183s)
+issues        265,154 /   265,443 valid (99.891%)  ['SPARK-389:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type', 'SPARK-436:     For further information visit https://errors.pydantic.dev/2.12/v/datetime_type']
+changelog   1,314,921 / 1,314,921 valid (100.0%)  []
+issuelinks    131,302 /   131,302 valid (100.0%)  []
+comments    1,612,302 / 1,612,302 valid (100.0%)  []

@@ -1,0 +1,147 @@
+[
+  {
+    "issue": "CASSANDRA-17908",
+    "workflow": "full",
+    "seconds": 72.694,
+    "error": null,
+    "steps": [
+      {
+        "agent": "Issue Monitor",
+        "start": 0.0,
+        "end": 9.0,
+        "output": "**CASSANDRA-17908**\n- **Type:** Bug\n- **Priority:** Normal\n- **Summary:** IllegalArgumentException in Gossiper#order due to concurrent mutations to elements being applied\n- **Verdict:** **bug**\n- **Reason:** The issue reports a runtime exception (`java.lang.IllegalArgumentException: Comparison method violates its general contract!`) thrown from `Gossiper.order` during gossip state application, which is a defect in existing behavior, not a request for new functionality.\n\nAdditional details from the issue record: status is Resolved, resolution is Fixed, and it has no components. The created timestamp is 2022-09-20 20:44:18, which matches the detection time. The description says that elements added to the global gossip state can be mutated under some conditions, which breaks the ordering that `Gossiper#order` depends on."
+      },
+      {
+        "agent": "Issue Text Analyzer",
+        "start": 9.0,
+        "end": 17.316,
+        "output": "**CASSANDRA-17908: Analysis Results**\n\n**Errors extracted from the description**\n- `java.lang.IllegalArgumentException: Comparison method violates its general contract!`\n- `ERROR: 2022-09-01T19:04:24,789 [GossipStage:1] org.apache.cassandra.service.CassandraDaemon:234 - Exception in thread Thread[GossipStage:1,5,main]`\n\n**Stack trace**\n- The analyzer reports `has_stacktrace: true`.\n- The output contains only the exception line and the log line above. It returned no stack frames, so I cannot confirm the frames beyond the `Gossiper.order` location in the signature.\n\n**Error signature**\n- `IllegalArgumentException: comparison method violates its general contract! @ Gossiper.order`\n\n**Config keys**\n- None extracted.\n\n**Triage-time comment findings**\n- One comment, created 2022-09-20 20:49:58:\n  - \"does not apply to 4.1 just trunk, but its a critical bug for trunk\"\n- The comment is not flagged as containing an error, a stack trace, root-cause analysis, or a fix.\n- Root-cause and fix discussion: none in the triage comments. The only root-cause description is in the issue record, which says elements added to the global gossip state can be mutated under some conditions, breaking the ordering that `Gossiper#order` relies on."
+      },
+      {
+        "agent": "Root Cause Analyst",
+        "start": 17.316,
+        "end": 47.277,
+        "output": "## CASSANDRA-17908: Root Cause Analysis\n\n**Category: concurrency (confidence 0.85, medium)**\n- Matched on keyword patterns: \"thread\" in the description, and \"concurren\" in both the summary and description.\n- Classifier scores: concurrency 4.0, api_interface 0.5, deployment 0.5.\n\n**Known error signature: no match**\n- Signature: `IllegalArgumentException: comparison method violates its general contract! @ Gossiper.order`\n- `lookup_known_issue` returned no known fixed issue and no possible duplicate. No earlier ticket is a confirmed match for this signature.\n\n**Root cause (confidence 0.64, from the LLM diagnosis)**\n- `Gossiper#order` sorts gossip elements that other gossip threads can mutate while the sort runs. If a comparator's keys change mid-sort, comparisons become inconsistent. TimSort then throws `IllegalArgumentException: Comparison method violates its general contract!`, and the uncaught exception kills the GossipStage thread.\n- This mechanism is an inference. The issue itself only says that elements added to global gossip state \"under some conditions ... get mutated causing ordering to fail.\" It does not show the sort code path or a stack frame beyond `Gossiper.order`.\n- Gossip does not guarantee ordering between sub-systems, and `Gossiper#order` was added to work around that. Mutation during the sort breaks the one ordering guarantee the code relies on.\n\n**Evidence (quotes from the issue record)**\n1. \"Gossiper#order was added due to sub-systems depending on a happens-before relationship of events even though Gossip does not provide such ordering\"\n2. \"we add the elements into the global state and under some conditions they get mutated causing ordering to fail\"\n3. \"java.lang.IllegalArgumentException: Comparison method violates its general contract!\"\n4. \"ERROR: 2022-09-01T19:04:24,789 [GossipStage:1] org.apache.cassandra.service.CassandraDaemon:234 - Exception in thread Thread[GossipStage:1,5,main]\"\n5. Triage comment, 2022-09-20 20:49:58: \"does not apply to 4.1"
+      },
+      {
+        "agent": "Resolution Advisor",
+        "start": 47.277,
+        "end": 60.29,
+        "output": "## CASSANDRA-17908: Resolution Advice\n\n**Category:** concurrency (confidence 0.85, from the analyst)\n**Signature match:** none. `lookup_known_issue` returned no known fixed issue and no possible duplicate, so no `mark_duplicate` action was proposed.\n\n### Suggested resolution steps\n\n1. **Find the shared mutable state that `Gossiper#order` sorts.** The issue says elements added to the global gossip state \"under some conditions get mutated,\" and the mutation is what breaks the comparator. Start by identifying which fields the comparator reads and which threads can write them. The suggested template calls for the same first step: \"identify shared mutable state touched by the failing path.\" (Template source)\n\n2. **Snapshot the elements before sorting, or make them immutable.** Copy the comparator keys into a stable snapshot before `order` runs, or switch to immutable state objects. The template recommends \"prefer immutable state or a single owner thread over additional locks.\" This fits the diagnosis that keys changing mid-sort make TimSort throw \"Comparison method violates its general contract!\". (Template source)\n\n3. **Add a regression test that interleaves the mutation with the sort.** Write a test where one thread mutates gossip state while another runs `Gossiper.order`, and confirm that no `IllegalArgumentException` is thrown. The template asks for \"a regression test that interleaves them.\" (Template source)\n\n4. **Check whether the failure can be reproduced with a thread dump.** The analyzer returned no stack frames beyond `Gossiper.order`, so the mutation path is still inferred. Capture a thread dump or stack trace from a failing GossipStage thread to confirm the path before committing to a fix. (Template source: \"Take thread dumps during the hang/failure.\")\n\n### Past tickets and their weak relevance\n\nThe retrieved tickets are only loosely related, and none of them is a confirmed match for this signature. Treat them as background, not as proven fixes.\n- **CASSANDRA"
+      },
+      {
+        "agent": "Reporting",
+        "start": 60.29,
+        "end": 72.68,
+        "output": "## Triage note: CASSANDRA-17908\n\n**Failure:** `IllegalArgumentException: Comparison method violates its general contract!` is thrown from `Gossiper.order` on the GossipStage thread, which then dies (log line dated 2022-09-01T19:04:24,789, which predates the 2022-09-20 creation date). Type: Bug, priority Normal.\n\n**Likely root cause (medium confidence, 0.64):** Elements added to global gossip state can be mutated by other threads while `Gossiper#order` sorts them. Keys that change mid-sort make TimSort throw. This is an inference. The analyzer returned no stack frames beyond `Gossiper.order`, so the mutation path is not confirmed.\n\n**Status conflict:** The record already shows Resolved / Fixed, but the triage data includes no fix link. A comment says the bug \"does not apply to 4.1 just trunk, but its a critical bug for trunk.\" I could not confirm which commit fixed it or whether trunk is covered.\n\n**Recommended next ste"
+      }
+    ],
+    "tool_calls": [
+      "get_issue",
+      "analyze_description",
+      "mine_comments",
+      "classify_issue",
+      "lookup_known_issue",
+      "find_similar_issues",
+      "diagnose_root_cause",
+      "lookup_known_issue",
+      "suggest_resolution",
+      "propose_triage_action",
+      "project_health"
+    ],
+    "answer": "## Triage note: CASSANDRA-17908\n\n**Failure:** `IllegalArgumentException: Comparison method violates its general contract!` is thrown from `Gossiper.order` on the GossipStage thread, which then dies (log line dated 2022-09-01T19:04:24,789, which predates the 2022-09-20 creation date). Type: Bug, priority Normal.\n\n**Likely root cause (medium confidence, 0.64):** Elements added to global gossip state can be mutated by other threads while `Gossiper#order` sorts them. Keys that change mid-sort make TimSort throw. This is an inference. The analyzer returned no stack frames beyond `Gossiper.order`, so the mutation path is not confirmed.\n\n**Status conflict:** The record already shows Resolved / Fixed, but the triage data includes no fix link. A comment says the bug \"does not apply to 4.1 just trunk, but its a critical bug for trunk.\" I could not confirm which commit fixed it or whether trunk is covered.\n\n**Recommended next ste"
+  },
+  {
+    "issue": "KAFKA-525",
+    "workflow": "full",
+    "seconds": 51.727,
+    "error": null,
+    "steps": [
+      {
+        "agent": "Issue Monitor",
+        "start": 0.0,
+        "end": 5.692,
+        "output": "**KAFKA-525: bug**\n\n- **Issue key:** KAFKA-525\n- **Type:** Bug\n- **Priority:** Blocker\n- **Summary:** newly created partitions are not added to ReplicaStateMachine\n- **Verdict:** bug\n- **Reason:** The reporter saw an error during a system test and says replicas of a newly created topic are never added to the ReplicaStateMachine, which is a defect in correct controller behavior, not a request for new functionality.\n\n**Additional details (for triage):**\n- **Status:** Closed\n- **Resolution:** Duplicate\n- **Created:** 2012-09-24 18:35:16\n- **Components:** none set\n- **Description (excerpt):** The reporter saw the error in a system test run. The controller log shows partition [test_1, 0] moving from Online to Offline after broker 2 failed, then being re-elected with leader 3 and returning to Online. The reporter's conclusion is that the replicas of the newly created topic are never added to the ReplicaStateMachine.\n\nThe issue is already closed as a duplicate, so triage should check which issue it duplicates and confirm that the original is tracked and fixed. The log timestamps are from 2012-09-23, one day before the ticket was created, which is consistent with a report filed after the test run."
+      },
+      {
+        "agent": "Issue Text Analyzer",
+        "start": 5.692,
+        "end": 11.853,
+        "output": "**KAFKA-525: extraction report** (newly created partitions are not added to ReplicaStateMachine)\n\n**Error messages (from `analyze_description`)**\n- `java.util.NoSuchElementException: key not found: (test_1,0,2)`\n- `ERROR: Replica state machine on Controller 1]: Error while changing state of replica 2 for partition [test_1, 0] to OfflineReplica (kafka.controller.ReplicaStateMachine)`\n\n**Stack trace**\n- Yes, the description contains a stack trace (`has_stacktrace: true`). The tool output did not include the frames themselves, so I can't quote them.\n\n**Error signature**\n- `NoSuchElementException: key not found: (test_1,{n},{n}) @ ReplicaStateMachine.assertValidPreviousStates`\n- The `{n}` placeholders are how the tool normalized the numeric partition and replica IDs. The raw values from the messages are `(test_1,0,2)`, with partition 0 and replica 2.\n\n**Config keys**\n- None found.\n\n**Triage-time comments (from `mine_comments`)**\n- None. The comment thread returned no flagged comments, so there is no root-cause or fix discussion to report from comments.\n\n**Root-cause and fix discussion**\n- No root-cause or fix language was found in the comments. The only root-cause claim is the reporter's own conclusion in the description: replicas of the newly created topic are never added to the ReplicaStateMachine. The `NoSuchElementException` is consistent with that, since the state machine has no entry for replica 2 of `[test_1, 0]` when it tries to transition it.\n\n**Notes on the ticket context**\n- The status is Closed with resolution Duplicate, but neither tool output identifies the original issue or its fix. The duplicate link and its fix status need to be checked in the tracker. I did not verify them.\n- The claim that the log timestamps are from 2012-09-23 is from the ticket context, not from the tools. I did not check it."
+      },
+      {
+        "agent": "Root Cause Analyst",
+        "start": 11.853,
+        "end": 31.141,
+        "output": "## KAFKA-525: Root-Cause Analysis\n\n**Summary:** newly created partitions are not added to ReplicaStateMachine\n**Type / Priority / Status:** Bug / Blocker / Closed (Resolution: Duplicate)\n\n### 1. Category and confidence\n\n**Category: `data_processing`, confidence 0.849 (medium)**\n\nI don't think this category fits well. The classifier matched only on the word \"partition\" in the summary and description (method: pattern). The actual defect is in controller state management: the ReplicaStateMachine's replica state map. A better fit would be a controller or cluster-coordination category, but that category is not in the classifier output, so I have not reassigned it. Treat the label as weak.\n\n### 2. Known-issue lookup\n\n- **Signature:** `NoSuchElementException: key not found: (test_1,{n},{n}) @ ReplicaStateMachine.assertValidPreviousStates`\n- **Known issue:** none\n- **Possible duplicate:** none\n\nThe signature mapper found no earlier fixed issue with this signature. That does not confirm the ticket's \"Duplicate\" resolution. The original ticket it duplicates is not identified anywhere in the tool output.\n\n### 3. Similar issues (resolved before KAFKA-525 was created)\n\n| Key | Score | Summary | Relevance |\n|---|---|---|---|\n| KAFKA-329 | 0.525 | Remove the watches/broker for new topics and partitions and change create topic admin API to send start replica state change to all brokers | **High.** Same code path: topic/partition creation and replica state changes in the controller. Marked Fixed in 0.8. |\n| KAFKA-467 | 0.490 | Controller based leader election failed ERROR messages in LazyInitProducerTest | Medium. Controller leader-election errors, but in a different test path. |\n| KAFKA-342 | 0.510 | revisit the broker startup procedure according to V3 design | Low. Points to controller failover work (KAFKA-338, KAFKA-369). |\n| KAFKA-413 | 0.536 | single_host_multi_brokers system test fails on laptop | Low. Shell-command portability; unrelated to the state machine. |\n| KAFKA-24 | 0"
+      },
+      {
+        "agent": "Resolution Advisor",
+        "start": 31.141,
+        "end": 44.663,
+        "output": "## KAFKA-525: Resolution Advice\n\n**Summary:** newly created partitions are not added to ReplicaStateMachine\n**Status:** Closed (Resolution: Duplicate). The duplicate target is not identified in any tool output.\n\n### Caveat on the sources\n\nThe suggested template is a generic data-processing checklist (SQL plans, null handling, skew, time zones). It does not fit a Kafka controller state-machine defect, so I adapted it below rather than following it directly. The two \"similar fix\" entries are weak:\n- **KAFKA-413** is about shell command-line portability between Linux and macOS. It is not relevant to this bug, so I did not use it.\n- **KAFKA-329** is the only closely related ticket. Its fix note (\"All Done\") is vague, but the ticket covers the same code path: topic/partition creation and replica state changes in the controller (fixed in 0.8).\n\n### Resolution steps\n\n1. **Confirm the duplicate target first.** No duplicate was found by the signature lookup (`possible_duplicate: none`), so I did not propose a `mark_duplicate`. Check the tracker's link on KAFKA-525 to find the original ticket and confirm it is Fixed. If the original is KAFKA-329, its fix (sending start-replica state changes to all brokers on topic creation) is the likely resolution. This is an inference from the same code path, not a confirmed link.\n\n2. **Reproduce the failure in the controller.** Using the system-test scenario, create topic `test_1` with partition 0, stop broker 2, and watch the controller log for the `[test_1,0]` transition from Online to Offline. Confirm whether replica (test_1, 0, 2) is present in the ReplicaStateMachine's replica-state map at the point of the `OfflineReplica` transition. The `NoSuchElementException: key not found: (test_1,0,2)` in `assertValidPreviousStates` means it is not.\n\n3. **Check the creation path against KAFKA-329.** Verify that when a topic and its partitions are created, every assigned replica is registered in the state machine and given a start-replica state c"
+      },
+      {
+        "agent": "Reporting",
+        "start": 44.663,
+        "end": 51.711,
+        "output": "## KAFKA-525 Triage Note\n\n**Summary:** newly created partitions are not added to ReplicaStateMachine\n**Status:** Closed, resolution Duplicate. Priority Blocker.\n\n**What is failing:** In a system test, after broker 2 failed, partition [test_1, 0] moved from Online to Offline, was re-elected with leader 3, and returned to Online. The logs show `java.util.NoSuchElementException: key not found: (test_1,0,2)` and `Error while changing state of replica 2 for partition [test_1, 0] to OfflineReplica`.\n\n**Likely root cause:** The reporter's conclusion is that replicas of a newly created topic are never registered in ReplicaStateMachine. The exception fits this: the state map has no entry for replica 2 when it transitions to OfflineReplica. This is unverified; no comments or fix discussion were found.\n\n**Recommended next steps:**\n1. Identify the duplicate target in the tracker. KAFKA-329 (topic/partition creation and replica state changes in the controller, fixed in 0.8) is the closest match, but this is an inference, not a confirmed link.\n2. Reproduce: create `test_1` with partition 0, stop broker 2, and check whether (test_1,0,2) is in the replica-state map.\n3. Check the creation path against KAFKA-329 to see whether replicas are skipped on creation.\n4. Add a controller test covering topic creation followed by broker failure.\n\n**Proposed action and approval:** No action has been proposed, and no approval is recorded. The signature lookup found no possible duplicate, so no `mark_duplicate` action was suggested.\n\n**Classification caveat:** The \"data_processing\" label (confidence 0.849) came from keyword matching on \"partition\" and does not fit a controller defect.\n\n**KAFKA health (30 days to 2012-09-24):** Health score 53.9. Bug rate is 0.641 (25 of 39 new issues), 13 high-priority bugs, 87 open bugs in backlog, and median resolution time of 25.5 days."
+      }
+    ],
+    "tool_calls": [
+      "get_issue",
+      "analyze_description",
+      "mine_comments",
+      "classify_issue",
+      "lookup_known_issue",
+      "find_similar_issues",
+      "diagnose_root_cause",
+      "suggest_resolution",
+      "lookup_known_issue",
+      "propose_triage_action",
+      "project_health"
+    ],
+    "answer": "## KAFKA-525 Triage Note\n\n**Summary:** newly created partitions are not added to ReplicaStateMachine\n**Status:** Closed, resolution Duplicate. Priority Blocker.\n\n**What is failing:** In a system test, after broker 2 failed, partition [test_1, 0] moved from Online to Offline, was re-elected with leader 3, and returned to Online. The logs show `java.util.NoSuchElementException: key not found: (test_1,0,2)` and `Error while changing state of replica 2 for partition [test_1, 0] to OfflineReplica`.\n\n**Likely root cause:** The reporter's conclusion is that replicas of a newly created topic are never registered in ReplicaStateMachine. The exception fits this: the state map has no entry for replica 2 when it transitions to OfflineReplica. This is unverified; no comments or fix discussion were found.\n\n**Recommended next steps:**\n1. Identify the duplicate target in the tracker. KAFKA-329 (topic/partition creation and replica state changes in the controller, fixed in 0.8) is the closest match, but this is an inference, not a confirmed link.\n2. Reproduce: create `test_1` with partition 0, stop broker 2, and check whether (test_1,0,2) is in the replica-state map.\n3. Check the creation path against KAFKA-329 to see whether replicas are skipped on creation.\n4. Add a controller test covering topic creation followed by broker failure.\n\n**Proposed action and approval:** No action has been proposed, and no approval is recorded. The signature lookup found no possible duplicate, so no `mark_duplicate` action was suggested.\n\n**Classification caveat:** The \"data_processing\" label (confidence 0.849) came from keyword matching on \"partition\" and does not fit a controller defect.\n\n**KAFKA health (30 days to 2012-09-24):** Health score 53.9. Bug rate is 0.641 (25 of 39 new issues), 13 high-priority bugs, 87 open bugs in backlog, and median resolution time of 25.5 days."
+  },
+  {
+    "issue": "SPARK-26233",
+    "workflow": "duplicate",
+    "seconds": 32.402,
+    "error": null,
+    "steps": [
+      {
+        "agent": "Issue Monitor",
+        "start": 0.0,
+        "end": 4.754,
+        "output": "**Issue:** SPARK-26233\n**Type:** Bug\n**Priority:** Blocker\n**Summary:** Incorrect decimal value with java beans and first/last/max... functions\n**Status:** Resolved (Fixed), components: none listed, created 2018-11-30 14:05:51\n\n**Verdict: bug**\n\nReason: The reporter describes wrong output, not a missing feature. `Encoders.bean` gives BigDecimal fields a fixed `DecimalType(MAX_PRECISION, 18)`, so values are mis-scaled when aggregated with `first`/`last`/`max`, even though `show()` on the raw dataset displays them correctly. The issue includes a reproducible example."
+      },
+      {
+        "agent": "Issue Text Analyzer",
+        "start": 4.754,
+        "end": 11.899,
+        "output": "**SPARK-26233: Incorrect decimal value with java beans and first/last/max... functions**\n\n**Description analysis (`analyze_description`)**\n- Errors: none extracted\n- Stack trace: no\n- Error signature: none\n- Config keys: none\n\n**Triage-time comments (`mine_comments`)**: 4 comments, none flagged by the tool for error text, stack trace, or root cause. The tool's flags are conservative, though, and comment 3 does contain a root-cause hypothesis.\n\n- **2018-12-01 15:08:55**: Asks for a reproducer with plain Scala collections, since the problem looks not specific to Java Beans. Suspects \"decimal precision issues\" and wants a minimal reproducer to check for a duplicate.\n  - Quote: \"looks it's not specific to Java Beans... There are some decimal precision issues going on\"\n- **2018-12-03 10:19:12**: Reporter confirms it reproduces with Rows, not only beans. Gives a likely mechanism and the reason beans are worse.\n  - Quote: \"It happens when the scale of the Decimal doesn't match with the real scale value. It's worse with a Java Bean because it's not posible change the Decimal scale value of the encoder.\"\n  - Says `first` returns the wrong result. The reproducer is a Java snippet building a schema with a `group` StructField. The comment is truncated in the source, so the rest of the reproducer is not available.\n- **2018-12-03 12:13:42**: Proposed root cause (hypothesis, not confirmed). Links to SPARK-24957.\n  - Quote: \"in other function we perform a cast on the input to the desired output type. First, max, min, ... instead involve no cast. So I think we might have to add a cast when we deserialize a Java BigDecimal.\"\n  - Author is mgaido, who says they will check feasibility when they have time.\n- **2018-12-03 12:23:49**: Agrees with the proposed fix direction.\n  - Quote: \"A cast for BigDecimal can fix it for the \\\"problematic functions\\\".\"\n\n**Root-cause and fix summary**\n- Root cause (proposed, per mgaido): `first`, `last`, `max`, `min` do not cast the input to the output de"
+      },
+      {
+        "agent": "Resolution Advisor",
+        "start": 11.899,
+        "end": 23.056,
+        "output": "**SPARK-26233: lookup result and resolution advice**\n\n**Duplicate check:** `lookup_known_issue` returned no signature, no known issue, and no possible duplicate. SPARK-26233 is new as far as the signature mapper can tell. I have not proposed `mark_duplicate` or any other triage action.\n\n**Resolution steps**\n\nThe tool's template is thin. The only similar ticket it returned is SPARK-5456, with confidence 0.545, so the steps below rest mostly on the triage comments and the proposed root cause. They are a starting point, not a validated fix.\n\n1. **Reproduce without beans.** Comment 2 (2018-12-03, reporter) confirms the problem happens with plain `Row`s, not only `Encoders.bean`. Build a minimal reproducer with a `DecimalType` column and `first`/`last`/`max`/`min`, and check it against `show()` on the raw data. The comment's Java snippet is truncated, so rebuild the reproducer rather than relying on it.\n\n2. **Check the linked ticket SPARK-24957 before coding.** Comment 3 (mgaido, 2018-12-03) links it as related. I have not verified its contents with a tool. Read it to see whether it already covers the same cast behaviour, so the fix doesn't duplicate or conflict with earlier work.\n\n3. **Apply the proposed fix direction.** Comment 3 says `first`, `max`, `min` and similar aggregates skip the cast to the output type that other aggregates perform, so Java `BigDecimal` values keep the wrong scale. Comment 4 agrees that a cast fixes the affected functions. The proposed change is to add the cast in those aggregates, or when deserializing Java `BigDecimal`. Treat this as a hypothesis: no comment confirms it, and mgaido only said they would check feasibility.\n\n4. **Use a workaround only if precision loss is acceptable.** SPARK-5456 is the only past ticket the tool returned. It describes a workaround of converting decimal columns to a fixed-scale integer (truncated) before aggregation. It is a weak analogue, not the same bug, but it could serve as a temporary mitigation for affect"
+      },
+      {
+        "agent": "Reporting",
+        "start": 23.056,
+        "end": 32.372,
+        "output": "## Triage note: SPARK-26233\n\n**Failing:** Decimal values are wrong when aggregated with `first`/`last`/`max`/`min`. The problem happens with `Encoders.bean` and with plain `Row`s, and `show()` on the raw data is correct. Priority Blocker. Status Resolved (Fixed).\n\n**Verdict:** Bug.\n\n**Likely root cause (hypothesis, not confirmed):** These aggregates don't cast their input to the output decimal type, unlike other aggregates, so Java `BigDecimal` values keep the wrong scale. Bean encoders fix the type at `DecimalType(MAX_PRECISION, 18)`, which makes it worse. Proposed by mgaido (2018-12-03) and agreed in a later comment. Related: SPARK-24957.\n\n**Duplicate check:** No known signature or duplicate found. The only similar ticket is SPARK-5456 (confidence 0.545), which is a weak analogue.\n\n**Recommended next steps:**\n1. Build a minimal `Row`-based reproducer. Don't rely on the truncated snippet in the comments.\n2. Read SPARK-24957 to avoid duplicating or conflicting with earlier work.\n3. Test the proposed c"
+      }
+    ],
+    "tool_calls": [
+      "get_issue",
+      "analyze_description",
+      "mine_comments",
+      "lookup_known_issue",
+      "suggest_resolution",
+      "project_health"
+    ],
+    "answer": "## Triage note: SPARK-26233\n\n**Failing:** Decimal values are wrong when aggregated with `first`/`last`/`max`/`min`. The problem happens with `Encoders.bean` and with plain `Row`s, and `show()` on the raw data is correct. Priority Blocker. Status Resolved (Fixed).\n\n**Verdict:** Bug.\n\n**Likely root cause (hypothesis, not confirmed):** These aggregates don't cast their input to the output decimal type, unlike other aggregates, so Java `BigDecimal` values keep the wrong scale. Bean encoders fix the type at `DecimalType(MAX_PRECISION, 18)`, which makes it worse. Proposed by mgaido (2018-12-03) and agreed in a later comment. Related: SPARK-24957.\n\n**Duplicate check:** No known signature or duplicate found. The only similar ticket is SPARK-5456 (confidence 0.545), which is a weak analogue.\n\n**Recommended next steps:**\n1. Build a minimal `Row`-based reproducer. Don't rely on the truncated snippet in the comments.\n2. Read SPARK-24957 to avoid duplicating or conflicting with earlier work.\n3. Test the proposed c"
+  }
+]

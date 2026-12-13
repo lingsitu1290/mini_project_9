@@ -1,0 +1,508 @@
+{
+  "n": 27,
+  "accuracy": {
+    "cold": 0.6296,
+    "30_days": 0.6296,
+    "full_history": 0.6667
+  },
+  "useful": {
+    "cold": 0.9259,
+    "30_days": 0.8889,
+    "full_history": 0.8889
+  },
+  "avg_similar_found": {
+    "cold": 0,
+    "30_days": 4.89,
+    "full_history": 5
+  },
+  "rows": [
+    {
+      "key": "SPARK-39622",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "SPARK-38652",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "SPARK-45657",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "SPARK-45855",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "FLINK-25185",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HBASE-28222",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 4
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HBASE-25875",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HIVE-26632",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HIVE-26320",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "AMBARI-26034",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "AMBARI-26023",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "IGNITE-18044",
+      "cold": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": false,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": false,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "IGNITE-15202",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "CASSANDRA-18844",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "CASSANDRA-16525",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HADOOP-18714",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HADOOP-18521",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HADOOP-17723",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HDFS-15796",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HDFS-17453",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HDFS-16064",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "HDFS-16985",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "KAFKA-14196",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "KAFKA-15834",
+      "cold": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 3
+      },
+      "full_history": {
+        "accuracy": "mismatch",
+        "useful": false,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "KAFKA-12726",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "KAFKA-16460",
+      "cold": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      }
+    },
+    {
+      "key": "KAFKA-15572",
+      "cold": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 0
+      },
+      "30_days": {
+        "accuracy": "partial",
+        "useful": true,
+        "n_similar": 5
+      },
+      "full_history": {
+        "accuracy": "match",
+        "useful": true,
+        "n_similar": 5
+      }
+    }
+  ],
+  "improvement_30d_points": 0.0,
+  "improvement_30d_relative": 0.0
+}

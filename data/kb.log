@@ -1,0 +1,5 @@
+classified 0 issues (3s)
+error signatures: 27,987 (3,485 recurring)
+signatures done (167s)
+knowledge base: 8,271 entries
+{'entries': {'doc': 13, 'known_issue': 2833, 'resolution_pattern': 5425}, 'recurring_signatures': 3485, 'recurring_with_known_cause': 2833, 'coverage': 0.8129124820659971} (201s)

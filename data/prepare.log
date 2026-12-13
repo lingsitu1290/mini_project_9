@@ -1,0 +1,14 @@
+  issues:    200,000 rows read,    19,202 kept (1s)
+issues: kept 265,443 rows in 7s
+  issuelinks:    200,000 rows read,    67,597 kept (1s)
+issuelinks: kept 131,302 rows in 1s
+  comments:    200,000 rows read,    62,885 kept (1s)
+  comments:  2,200,000 rows read,   706,700 kept (5s)
+  comments:  4,200,000 rows read, 1,343,929 kept (11s)
+comments: kept 1,613,285 rows in 15s
+  changelog:    200,000 rows read,    27,744 kept (0s)
+  changelog:  2,200,000 rows read,   300,638 kept (2s)
+  changelog:  4,200,000 rows read,   573,660 kept (4s)
+  changelog:  6,200,000 rows read,   846,105 kept (6s)
+  changelog:  8,200,000 rows read, 1,117,784 kept (9s)
+changelog: kept 1,315,893 rows in 10s

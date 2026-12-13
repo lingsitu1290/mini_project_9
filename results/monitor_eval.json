@@ -1,0 +1,238 @@
+{
+  "projects": [
+    {
+      "project": "SPARK",
+      "issues_polled": 812,
+      "expected": 812,
+      "detected": 812,
+      "duplicates": 0,
+      "bugs_detected": 276,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "FLINK",
+      "issues_polled": 726,
+      "expected": 726,
+      "detected": 726,
+      "duplicates": 0,
+      "bugs_detected": 242,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "HBASE",
+      "issues_polled": 346,
+      "expected": 346,
+      "detected": 346,
+      "duplicates": 0,
+      "bugs_detected": 165,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "HIVE",
+      "issues_polled": 410,
+      "expected": 410,
+      "detected": 410,
+      "duplicates": 0,
+      "bugs_detected": 180,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "AMBARI",
+      "issues_polled": 343,
+      "expected": 343,
+      "detected": 343,
+      "duplicates": 0,
+      "bugs_detected": 256,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "IGNITE",
+      "issues_polled": 511,
+      "expected": 511,
+      "detected": 511,
+      "duplicates": 0,
+      "bugs_detected": 223,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "CASSANDRA",
+      "issues_polled": 266,
+      "expected": 266,
+      "detected": 266,
+      "duplicates": 0,
+      "bugs_detected": 146,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "HADOOP",
+      "issues_polled": 252,
+      "expected": 252,
+      "detected": 252,
+      "duplicates": 0,
+      "bugs_detected": 92,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "HDFS",
+      "issues_polled": 316,
+      "expected": 316,
+      "detected": 316,
+      "duplicates": 0,
+      "bugs_detected": 138,
+      "detection_rate": 1.0
+    },
+    {
+      "project": "KAFKA",
+      "issues_polled": 237,
+      "expected": 237,
+      "detected": 237,
+      "duplicates": 0,
+      "bugs_detected": 132,
+      "detection_rate": 1.0
+    }
+  ],
+  "coverage": "10/10 projects",
+  "overall_detection_rate": 1.0,
+  "false_positive_eval": {
+    "issuetype/dev": {
+      "n": 96,
+      "flagged": 96,
+      "false_positives": 13,
+      "fp_rate": 0.1354,
+      "defects_missed": 0
+    },
+    "issuetype/test": {
+      "n": 104,
+      "flagged": 104,
+      "false_positives": 13,
+      "fp_rate": 0.125,
+      "defects_missed": 0
+    },
+    "issuetype/all": {
+      "n": 200,
+      "flagged": 200,
+      "false_positives": 26,
+      "fp_rate": 0.13,
+      "defects_missed": 0
+    },
+    "issuetype+request_filter_v1/dev": {
+      "n": 96,
+      "flagged": 90,
+      "false_positives": 11,
+      "fp_rate": 0.1222,
+      "defects_missed": 4
+    },
+    "issuetype+request_filter_v1/test": {
+      "n": 104,
+      "flagged": 100,
+      "false_positives": 11,
+      "fp_rate": 0.11,
+      "defects_missed": 2
+    },
+    "issuetype+request_filter_v1/all": {
+      "n": 200,
+      "flagged": 190,
+      "false_positives": 22,
+      "fp_rate": 0.1158,
+      "defects_missed": 6
+    },
+    "issuetype+request_filter/dev": {
+      "n": 96,
+      "flagged": 85,
+      "false_positives": 6,
+      "fp_rate": 0.0706,
+      "defects_missed": 4
+    },
+    "issuetype+request_filter/test": {
+      "n": 104,
+      "flagged": 95,
+      "false_positives": 7,
+      "fp_rate": 0.0737,
+      "defects_missed": 3
+    },
+    "issuetype+request_filter/all": {
+      "n": 200,
+      "flagged": 180,
+      "false_positives": 13,
+      "fp_rate": 0.0722,
+      "defects_missed": 7
+    }
+  },
+  "non_defect_examples": [
+    {
+      "key": "IGNITE-15297",
+      "summary": "Spi-wait in ConfigurationChanger should be removed",
+      "reason": "The ticket asks for a refactoring: removing the SPI-wait in ConfigurationChanger and using futures composition instead. It does not describe broken, incorrect, crashing, or flaky behaviour, or a contradiction with documentation. It is a cleanup task even though it is filed as a Bug."
+    },
+    {
+      "key": "HBASE-11883",
+      "summary": "Refactoring of ZookeeperWrapper",
+      "reason": "The ticket is a refactoring/cleanup task (combining and redefining confusing methods in ZookeeperWrapper). It does not describe any existing behaviour that is broken, incorrect, crashing, flaky, or contradicting documentation, so it is not a defect even though it was filed as a Bug."
+    },
+    {
+      "key": "AMBARI-13334",
+      "summary": "Ranger Smart Configs: Add Ranger Plugin tab",
+      "reason": "The ticket asks for new functionality: creating a new ranger-common-plugin-properties.xml configuration file and adding a Ranger Plugin tab with toggle widgets. It does not describe existing behaviour that is broken, incorrect, crashing, or contradicting documentation, so it is a feature request rather than a defect."
+    },
+    {
+      "key": "AMBARI-8831",
+      "summary": "Test (and fix if needed) Agents as non-root on SLES and Ubuntu",
+      "reason": "The ticket is a testing task to validate the newly added agents-as-non-root feature on SLES and Ubuntu, with a 'fix if needed' clause. It does not describe specific broken, incorrect, or crashing behaviour in existing functionality. The mention of general stack issues blocking progress is vague and does not identify a concrete defect."
+    },
+    {
+      "key": "AMBARI-20434",
+      "summary": "Enhance Kafka Service Check",
+      "reason": "The ticket is titled 'Enhance Kafka Service Check' and proposes a design change: deleting and recreating the topic on every run. It describes a limitation of the current check, which returns success when the topic already exists, but it does not report a crash, a regression, or behavior that contradicts documentation. It reads as an enhancement request filed under the Bug type."
+    },
+    {
+      "key": "HBASE-11890",
+      "summary": "HBase REST Client is hard coded to http protocol",
+      "reason": "The ticket asks for a new option to let the REST client connect over SSL (\"It would be nice if there is an option\"). The client currently supports only HTTP, but that is a missing capability, not existing behaviour that is broken or contradicts documentation. It is a feature request despite being filed as a Bug."
+    },
+    {
+      "key": "SPARK-2354",
+      "summary": "BitSet Range Expanded when creating new one",
+      "reason": "The ticket is framed as a question ('Does it have any other reason to expand the BitSet range I don't know?') about a design choice. The reporter does not show that the result is wrong, crashes, or contradicts documentation. The expanded range is a consequence of word-based storage, where the result is sized to the longer word array, so this reads as a feature or design discussion rather than a defect."
+    },
+    {
+      "key": "AMBARI-8877",
+      "summary": "Admin Web > Version Management add unit tests and small fix for host counters",
+      "reason": "The ticket is mainly about adding new counters for the 'not installed' stack version and adding unit tests. These are feature and test additions, not broken or incorrect existing behaviour. The summary mentions a 'small fix', but the description does not describe any incorrect behaviour being corrected."
+    },
+    {
+      "key": "HDFS-15990",
+      "summary": "No need to write to sub_section when serialize SnapshotDiff Section",
+      "reason": "The ticket proposes removing unnecessary sub_section writing during SnapshotDiffSection serialization because the loader treats the section as a whole. It describes a cleanup or refactoring opportunity, not existing behavior that is broken, incorrect, crashing, flaky, or contradicting documentation."
+    },
+    {
+      "key": "FLINK-1205",
+      "summary": "LibraryCacheManager should track execution IDs of library registrations",
+      "reason": "The ticket proposes an enhancement: having LibraryCacheManager track execution IDs so that libraries are de-registered exactly once. It does not describe existing behaviour that is broken, crashing, or contradicting documentation. It says it is 'hard to guarantee' exactly-once de-registration, which is a design improvement rather than a reported incorrect behaviour."
+    },
+    {
+      "key": "CASSANDRA-19778",
+      "summary": "[Analytics] Split out BufferingInputStream stats into separate interface",
+      "reason": "The ticket is a refactoring/cleanup task. It proposes splitting the BufferingInputStream stats methods into a separate interface to remove class-level generics that clash with method generic parameters. It does not describe broken, incorrect, crashing, or flaky existing behaviour, nor a contradiction with documentation."
+    },
+    {
+      "key": "HDFS-9519",
+      "summary": "Some coding improvement in\u00a0SecondaryNameNode#main",
+      "reason": "The ticket is a code cleanup and comment improvement in SecondaryNameNode#main: it proposes removing an unnecessary null check and clarifying a misleading comment. It does not describe broken, incorrect, crashing, or flaky behaviour, so it is a refactoring/cleanup task rather than a defect."
+    },
+    {
+      "key": "HBASE-3808",
+      "summary": "Implement Executor.toString for master handlers at least",
+      "reason": "Although filed as a Bug, the ticket requests an enhancement: implementing a more informative toString for master executor handlers. Current behavior is not described as broken or incorrect. It only means that the shutdown output lists default object toString values, which is less useful for debugging but not wrong. This is an improvement request, not a defect."
+    },
+    {
+      "key": "HIVE-11316",
+      "summary": "Use datastructure that doesnt duplicate any part of string for ASTNode::toStringTree()",
+      "reason": "The ticket is filed as a Bug, but it does not describe broken or incorrect existing behaviour. It proposes changing the memoization data structure used by ASTNode::toStringTree() so it no longer duplicates parts of the string. This is a memory-efficiency refactoring/improvement to prevent possible OutOfMemory issues, not a report of crashing, incorrect, or contradictory behaviour."
+    },
+    {
+      "key": "SPARK-23862",
+      "summary": "Spark ExpressionEncoder should support java enum type in scala",
+      "reason": "The ticket requests new functionality: extending Spark's ExpressionEncoder to support Java enum types in Scala (case class fields and Dataset[T]). It describes missing support as a follow-up enhancement to SPARK-21255, not existing behaviour that is broken, incorrect, or contradicts documentation. Despite being filed as a Bug, it is a feature request."
+    }
+  ]
+}

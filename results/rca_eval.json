@@ -1,0 +1,155 @@
+{
+  "dev": {
+    "n": 29,
+    "clarity": 3.97,
+    "actionability": 3.55,
+    "accuracy": 0.6897,
+    "accuracy_match_only": 0.4483,
+    "useful": 0.8621,
+    "similar_issue_correlation": 0.5862,
+    "similar_issue_precision": 0.1724,
+    "suggestion_relevance": 0.931,
+    "resolution_success": 0.6379,
+    "resolution_success_match_only": 0.2759,
+    "time_to_diagnosis_avg_s": 10.88,
+    "time_to_diagnosis_max_s": 19.11,
+    "evidence_verified_avg": 0.875,
+    "linked_issue_in_top5": 0.0714
+  },
+  "test": {
+    "n": 27,
+    "clarity": 3.89,
+    "actionability": 3.59,
+    "accuracy": 0.6667,
+    "accuracy_match_only": 0.4074,
+    "useful": 0.8889,
+    "similar_issue_correlation": 0.6667,
+    "similar_issue_precision": 0.2741,
+    "suggestion_relevance": 0.7778,
+    "resolution_success": 0.6111,
+    "resolution_success_match_only": 0.3704,
+    "time_to_diagnosis_avg_s": 12.15,
+    "time_to_diagnosis_max_s": 17.48,
+    "evidence_verified_avg": 0.867,
+    "linked_issue_in_top5": 0.2222
+  },
+  "all": {
+    "n": 56,
+    "clarity": 3.93,
+    "actionability": 3.57,
+    "accuracy": 0.6786,
+    "accuracy_match_only": 0.4286,
+    "useful": 0.875,
+    "similar_issue_correlation": 0.625,
+    "similar_issue_precision": 0.2214,
+    "suggestion_relevance": 0.8571,
+    "resolution_success": 0.625,
+    "resolution_success_match_only": 0.3214,
+    "time_to_diagnosis_avg_s": 11.49,
+    "time_to_diagnosis_max_s": 19.11,
+    "evidence_verified_avg": 0.871,
+    "linked_issue_in_top5": 0.1304
+  },
+  "by_category": {
+    "compatibility": {
+      "n": 6,
+      "accuracy": 0.5833,
+      "useful": 1.0,
+      "template": 0.3333,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.2333
+    },
+    "concurrency": {
+      "n": 9,
+      "accuracy": 0.6111,
+      "useful": 0.8889,
+      "template": 0.6667,
+      "similar_fix": 0.1111,
+      "rca_steps": 0.8889,
+      "overall": 0.7778,
+      "similar_quality": 0.2222
+    },
+    "configuration": {
+      "n": 3,
+      "accuracy": 0.6667,
+      "useful": 1.0,
+      "template": 0.3333,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.0667
+    },
+    "data_processing": {
+      "n": 11,
+      "accuracy": 0.6364,
+      "useful": 0.8182,
+      "template": 0.6364,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 0.9091,
+      "similar_quality": 0.2
+    },
+    "deployment": {
+      "n": 13,
+      "accuracy": 0.6923,
+      "useful": 0.8462,
+      "template": 0.1538,
+      "similar_fix": 0.0769,
+      "rca_steps": 1.0,
+      "overall": 0.6923,
+      "similar_quality": 0.2923
+    },
+    "memory": {
+      "n": 2,
+      "accuracy": 0.75,
+      "useful": 1.0,
+      "template": 0.5,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.3
+    },
+    "networking": {
+      "n": 2,
+      "accuracy": 0.75,
+      "useful": 1.0,
+      "template": 0.0,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.3
+    },
+    "security": {
+      "n": 1,
+      "accuracy": 1.0,
+      "useful": 1.0,
+      "template": 0.0,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.0
+    },
+    "serialization": {
+      "n": 3,
+      "accuracy": 0.8333,
+      "useful": 0.6667,
+      "template": 0.0,
+      "similar_fix": 0.3333,
+      "rca_steps": 1.0,
+      "overall": 0.6667,
+      "similar_quality": 0.2667
+    },
+    "storage": {
+      "n": 6,
+      "accuracy": 0.75,
+      "useful": 0.8333,
+      "template": 0.1667,
+      "similar_fix": 0.0,
+      "rca_steps": 1.0,
+      "overall": 1.0,
+      "similar_quality": 0.1333
+    }
+  }
+}

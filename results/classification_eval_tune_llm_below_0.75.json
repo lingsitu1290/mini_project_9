@@ -1,0 +1,405 @@
+{
+  "n": 240,
+  "config": {
+    "summary_weight": 3.0,
+    "error_weight": 3.0,
+    "description_weight": 1.0,
+    "keyword_margin": 2.0,
+    "pattern_min": 3.0,
+    "pattern_margin": 1.5,
+    "llm_fallback": true,
+    "llm_below": 0.75,
+    "use_components": true
+  },
+  "label": "tune_llm_below_0.75",
+  "dev": {
+    "rules_only": {
+      "accuracy_strict": 0.4783,
+      "accuracy": 0.687,
+      "by_confidence": {
+        "medium": {
+          "n": 42,
+          "accuracy": 0.7857
+        },
+        "high": {
+          "n": 27,
+          "accuracy": 0.8889
+        },
+        "low": {
+          "n": 46,
+          "accuracy": 0.4783
+        }
+      },
+      "methods": {
+        "pattern": 42,
+        "keyword": 27,
+        "default": 46
+      }
+    },
+    "rules_plus_llm": {
+      "accuracy_strict": 0.6957,
+      "accuracy": 0.8783,
+      "by_confidence": {
+        "low": {
+          "n": 57,
+          "accuracy": 0.9123
+        },
+        "high": {
+          "n": 27,
+          "accuracy": 0.8889
+        },
+        "medium": {
+          "n": 31,
+          "accuracy": 0.8065
+        }
+      },
+      "methods": {
+        "llm": 57,
+        "keyword": 27,
+        "pattern": 31
+      }
+    }
+  },
+  "test": {
+    "rules_only": {
+      "accuracy_strict": 0.4,
+      "accuracy": 0.6,
+      "by_confidence": {
+        "medium": {
+          "n": 40,
+          "accuracy": 0.625
+        },
+        "low": {
+          "n": 63,
+          "accuracy": 0.4921
+        },
+        "high": {
+          "n": 22,
+          "accuracy": 0.8636
+        }
+      },
+      "methods": {
+        "pattern": 40,
+        "default": 63,
+        "keyword": 22
+      }
+    },
+    "rules_plus_llm": {
+      "accuracy_strict": 0.68,
+      "accuracy": 0.864,
+      "by_confidence": {
+        "low": {
+          "n": 72,
+          "accuracy": 0.9444
+        },
+        "medium": {
+          "n": 31,
+          "accuracy": 0.6774
+        },
+        "high": {
+          "n": 22,
+          "accuracy": 0.8636
+        }
+      },
+      "methods": {
+        "llm": 72,
+        "pattern": 31,
+        "keyword": 22
+      }
+    }
+  },
+  "all": {
+    "rules_only": {
+      "accuracy_strict": 0.4375,
+      "accuracy": 0.6417,
+      "by_confidence": {
+        "medium": {
+          "n": 82,
+          "accuracy": 0.7073
+        },
+        "high": {
+          "n": 49,
+          "accuracy": 0.8776
+        },
+        "low": {
+          "n": 109,
+          "accuracy": 0.4862
+        }
+      },
+      "methods": {
+        "pattern": 82,
+        "keyword": 49,
+        "default": 109
+      }
+    },
+    "rules_plus_llm": {
+      "accuracy_strict": 0.6875,
+      "accuracy": 0.8708,
+      "by_confidence": {
+        "low": {
+          "n": 129,
+          "accuracy": 0.9302
+        },
+        "medium": {
+          "n": 62,
+          "accuracy": 0.7419
+        },
+        "high": {
+          "n": 49,
+          "accuracy": 0.8776
+        }
+      },
+      "methods": {
+        "llm": 129,
+        "pattern": 62,
+        "keyword": 49
+      }
+    }
+  },
+  "test_by_gold_category": {
+    "api_interface": {
+      "n": 19,
+      "accuracy": 0.7895
+    },
+    "security": {
+      "n": 6,
+      "accuracy": 1.0
+    },
+    "serialization": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "data_processing": {
+      "n": 13,
+      "accuracy": 0.8462
+    },
+    "deployment": {
+      "n": 23,
+      "accuracy": 0.8696
+    },
+    "memory": {
+      "n": 3,
+      "accuracy": 1.0
+    },
+    "configuration": {
+      "n": 10,
+      "accuracy": 0.8
+    },
+    "compatibility": {
+      "n": 11,
+      "accuracy": 1.0
+    },
+    "concurrency": {
+      "n": 18,
+      "accuracy": 0.8333
+    },
+    "documentation": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "storage": {
+      "n": 8,
+      "accuracy": 0.75
+    },
+    "performance": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "networking": {
+      "n": 3,
+      "accuracy": 0.6667
+    }
+  },
+  "gold_distribution": {
+    "api_interface": 36,
+    "security": 13,
+    "storage": 16,
+    "serialization": 5,
+    "data_processing": 25,
+    "configuration": 18,
+    "deployment": 43,
+    "memory": 7,
+    "compatibility": 18,
+    "concurrency": 34,
+    "performance": 10,
+    "documentation": 8,
+    "networking": 7
+  },
+  "by_project_accuracy": {
+    "SPARK": 0.9167,
+    "FLINK": 0.9167,
+    "HBASE": 0.8333,
+    "HIVE": 0.8333,
+    "AMBARI": 0.9583,
+    "IGNITE": 0.9167,
+    "CASSANDRA": 0.7917,
+    "HADOOP": 0.875,
+    "HDFS": 0.9167,
+    "KAFKA": 0.75
+  },
+  "errors_test": [
+    {
+      "key": "FLINK-22596",
+      "summary": "Active timeout is not triggered if there were no barriers",
+      "gold": "data_processing",
+      "acceptable": [
+        "performance"
+      ],
+      "pred": "networking",
+      "method": "pattern"
+    },
+    {
+      "key": "HBASE-21644",
+      "summary": "Modify table procedure runs infinitely for a table having region replication > 1",
+      "gold": "concurrency",
+      "acceptable": [
+        "performance"
+      ],
+      "pred": "storage",
+      "method": "pattern"
+    },
+    {
+      "key": "HIVE-6019",
+      "summary": "Tez: Analyze command fails with dbclass=counter",
+      "gold": "configuration",
+      "acceptable": [
+        "compatibility"
+      ],
+      "pred": "data_processing",
+      "method": "llm"
+    },
+    {
+      "key": "HIVE-20900",
+      "summary": "serde2.JsonSerDe no longer supports timestamp.formats",
+      "gold": "configuration",
+      "acceptable": [
+        "serialization"
+      ],
+      "pred": "data_processing",
+      "method": "pattern"
+    },
+    {
+      "key": "HIVE-14965",
+      "summary": "Hive on Tez automatically restarts killed query",
+      "gold": "concurrency",
+      "acceptable": [
+        "api_interface"
+      ],
+      "pred": "data_processing",
+      "method": "pattern"
+    },
+    {
+      "key": "AMBARI-14965",
+      "summary": "Ambari server lists service even though service creation fails",
+      "gold": "storage",
+      "acceptable": [
+        "api_interface"
+      ],
+      "pred": "deployment",
+      "method": "keyword"
+    },
+    {
+      "key": "IGNITE-10753",
+      "summary": "MVCC: Sometimes vacuum does not cleanup all outdated versions",
+      "gold": "storage",
+      "acceptable": [
+        "concurrency",
+        "memory"
+      ],
+      "pred": "compatibility",
+      "method": "pattern"
+    },
+    {
+      "key": "IGNITE-13923",
+      "summary": "'init' command doesn't support custom Maven URL",
+      "gold": "api_interface",
+      "acceptable": [
+        "configuration"
+      ],
+      "pred": "deployment",
+      "method": "keyword"
+    },
+    {
+      "key": "CASSANDRA-17587",
+      "summary": "Flaky compaction_test.py::TestCompaction:: test_user_defined_compaction",
+      "gold": "deployment",
+      "acceptable": [],
+      "pred": "concurrency",
+      "method": "llm"
+    },
+    {
+      "key": "CASSANDRA-11470",
+      "summary": "dtest failure in materialized_views_test.TestMaterializedViews.base_replica_repair_test",
+      "gold": "deployment",
+      "acceptable": [
+        "data_processing"
+      ],
+      "pred": "storage",
+      "method": "llm"
+    },
+    {
+      "key": "CASSANDRA-7146",
+      "summary": "Cassandra returns to life deleted entries",
+      "gold": "data_processing",
+      "acceptable": [
+        "storage"
+      ],
+      "pred": "api_interface",
+      "method": "pattern"
+    },
+    {
+      "key": "HADOOP-8551",
+      "summary": "fs -mkdir creates parent directories without the -p option",
+      "gold": "api_interface",
+      "acceptable": [],
+      "pred": "configuration",
+      "method": "pattern"
+    },
+    {
+      "key": "HDFS-15822",
+      "summary": "Client retry mechanism may invalid when use hedgedRead",
+      "gold": "networking",
+      "acceptable": [
+        "concurrency"
+      ],
+      "pred": "api_interface",
+      "method": "pattern"
+    },
+    {
+      "key": "KAFKA-12751",
+      "summary": "ISRs remain in in-flight state if proposed state is same as actual state",
+      "gold": "concurrency",
+      "acceptable": [
+        "data_processing"
+      ],
+      "pred": "api_interface",
+      "method": "llm"
+    },
+    {
+      "key": "KAFKA-5551",
+      "summary": "StreamThread should not expose methods for testing",
+      "gold": "api_interface",
+      "acceptable": [],
+      "pred": "data_processing",
+      "method": "pattern"
+    },
+    {
+      "key": "KAFKA-3075",
+      "summary": "java.util.HashMap cannot be cast to scala.collection.immutable.Map When using  ZookeeperConsumerConn",
+      "gold": "api_interface",
+      "acceptable": [],
+      "pred": "data_processing",
+      "method": "pattern"
+    },
+    {
+      "key": "KAFKA-15977",
+      "summary": "DelegationTokenEndToEndAuthorizationWithOwnerTest leaks threads",
+      "gold": "deployment",
+      "acceptable": [
+        "concurrency"
+      ],
+      "pred": "security",
+      "method": "keyword"
+    }
+  ]
+}

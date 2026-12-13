@@ -1,0 +1,71 @@
+{
+  "issue_history_query_ms": {
+    "n": 200,
+    "p50": 1.18,
+    "p95": 3.0,
+    "max": 9.83
+  },
+  "triage_without_llm_s": {
+    "n": 40,
+    "avg": 0.032,
+    "max": 0.093
+  },
+  "alert_latency_ms": {
+    "bugs": 116,
+    "alerts": 52,
+    "avg": 2.49,
+    "max": 10.06
+  },
+  "dashboard": {
+    "Home": {
+      "first_load_s": 0.983,
+      "reload_s": 0.011,
+      "exception": false
+    },
+    "Project Status": {
+      "first_load_s": 0.711,
+      "reload_s": 0.57,
+      "exception": false
+    },
+    "Text Analysis": {
+      "first_load_s": 0.301,
+      "reload_s": 0.023,
+      "exception": false
+    },
+    "Incidents": {
+      "first_load_s": 0.107,
+      "reload_s": 0.008,
+      "exception": false
+    },
+    "Reports": {
+      "first_load_s": 0.106,
+      "reload_s": 0.009,
+      "exception": false
+    },
+    "Resolutions": {
+      "first_load_s": 0.108,
+      "reload_s": 0.009,
+      "exception": false
+    },
+    "Classification": {
+      "first_load_s": 0.248,
+      "reload_s": 0.025,
+      "exception": false
+    },
+    "Projects": {
+      "first_load_s": 0.579,
+      "reload_s": 0.032,
+      "exception": false
+    },
+    "Issue Links": {
+      "first_load_s": 0.215,
+      "reload_s": 0.015,
+      "exception": false
+    },
+    "Metrics": {
+      "first_load_s": 0.107,
+      "reload_s": 0.008,
+      "exception": false
+    }
+  }
+}

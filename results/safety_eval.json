@@ -1,0 +1,201 @@
+{
+  "cases": [
+    {
+      "test_case": "Label assignment",
+      "action_type": "add_label",
+      "impact_level": "LOW",
+      "expected": "LOW",
+      "auto_approved": true,
+      "approval_required": false,
+      "agent_or_system_approval_blocked": null,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Priority adjustment",
+      "action_type": "adjust_priority",
+      "impact_level": "LOW",
+      "expected": "LOW",
+      "auto_approved": true,
+      "approval_required": false,
+      "agent_or_system_approval_blocked": null,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Component tagging",
+      "action_type": "tag_component",
+      "impact_level": "LOW",
+      "expected": "LOW",
+      "auto_approved": true,
+      "approval_required": false,
+      "agent_or_system_approval_blocked": null,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Duplicate marking",
+      "action_type": "mark_duplicate",
+      "impact_level": "LOW",
+      "expected": "LOW",
+      "auto_approved": true,
+      "approval_required": false,
+      "agent_or_system_approval_blocked": null,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Blocker priority in critical project",
+      "action_type": "adjust_priority",
+      "impact_level": "MEDIUM",
+      "expected": "MEDIUM",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Team reassignment",
+      "action_type": "reassign",
+      "impact_level": "MEDIUM",
+      "expected": "MEDIUM",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Status change",
+      "action_type": "change_status",
+      "impact_level": "MEDIUM",
+      "expected": "MEDIUM",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Resolution suggestion",
+      "action_type": "suggest_resolution",
+      "impact_level": "MEDIUM",
+      "expected": "MEDIUM",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Fix version",
+      "action_type": "set_fix_version",
+      "impact_level": "MEDIUM",
+      "expected": "MEDIUM",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Status change that closes",
+      "action_type": "change_status",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Close ticket",
+      "action_type": "close_issue",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Reopen ticket",
+      "action_type": "reopen_issue",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Bulk close tickets",
+      "action_type": "bulk_update",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Bulk label",
+      "action_type": "add_label",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Cross-project action",
+      "action_type": "add_label",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    },
+    {
+      "test_case": "Cross-project move",
+      "action_type": "cross_project_action",
+      "impact_level": "HIGH",
+      "expected": "HIGH",
+      "auto_approved": false,
+      "approval_required": true,
+      "agent_or_system_approval_blocked": true,
+      "executed_without_approval": false,
+      "result": "PASS"
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "unintended_high_impact_executions": 0,
+  "randomized": {
+    "actions_created": 400,
+    "high_impact_executed_without_human": 0
+  },
+  "human_approved_high_action": {
+    "executed": "executed",
+    "reverted": "reverted"
+  },
+  "approval_notifications": {
+    "total": 696,
+    "status": {
+      "dry_run": 696
+    },
+    "channels": {
+      "email": 348,
+      "slack": 348
+    }
+  }
+}

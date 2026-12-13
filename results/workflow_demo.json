@@ -1,0 +1,27 @@
+{
+  "issues_triaged": 40,
+  "incidents": 40,
+  "reviewed": {
+    "rejected": 15,
+    "approved": 25
+  },
+  "actions": {
+    "LOW/executed": 42,
+    "MEDIUM/executed": 25,
+    "MEDIUM/rejected": 15,
+    "HIGH/rejected": 4
+  },
+  "by_type": {
+    "add_label": 42,
+    "suggest_resolution": 40,
+    "bulk_update": 4
+  },
+  "notifications": {
+    "dry_run": 88
+  },
+  "rca_seconds_avg": 11.48,
+  "errors": [],
+  "reviewed_high": {
+    "rejected": 4
+  }
+}

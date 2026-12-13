@@ -1,0 +1,156 @@
+{
+  "coverage": {
+    "recurring_signatures": 3485,
+    "with_known_cause_any": 2833,
+    "with_substantive_fix": 2032,
+    "coverage_signature_level": 0.5831,
+    "recurring_error_types": 707,
+    "coverage_error_type_level": 0.7129
+  },
+  "signature_mapping": {
+    "dev": {
+      "n": 27,
+      "accuracy": 0.0
+    },
+    "test": {
+      "n": 33,
+      "accuracy": 0.0
+    },
+    "all": {
+      "n": 60,
+      "accuracy": 0.0
+    }
+  },
+  "kb_stats": {
+    "entries": {
+      "doc": 13,
+      "known_issue": 2833,
+      "resolution_pattern": 5425
+    },
+    "recurring_signatures": 3485,
+    "recurring_with_known_cause": 2833,
+    "coverage": 0.8129124820659971
+  },
+  "examples": [
+    {
+      "key": "SPARK-41019",
+      "mapped_to": "SPARK-39783",
+      "applies": false,
+      "reason": "The earlier ticket (SPARK-39783) concerns a misplaced backtick in the suggestion list of an UNRESOLVED_COLUMN error message, where a field access with \".\" was misrendered. The new ticket (SPARK-41019)"
+    },
+    {
+      "key": "AMBARI-23247",
+      "mapped_to": "AMBARI-22865",
+      "applies": false,
+      "reason": "The earlier ticket's known cause/fix is only the placeholder '[Fixed]', so it describes no actual root cause or remedy. The two tickets also concern different components: AMBARI-22865 is a Hive 2.1.0."
+    },
+    {
+      "key": "HIVE-19076",
+      "mapped_to": "HIVE-19060",
+      "applies": false,
+      "reason": "The shared signature is only the generic prefix \"MetaException:\". The earlier ticket HIVE-19060 is about TestAppendPartitions.testAppendPartitionNullPartValues and its recorded fix is only a note that"
+    },
+    {
+      "key": "CASSANDRA-17288",
+      "mapped_to": "CASSANDRA-15880",
+      "applies": false,
+      "reason": "The two tickets share only the surface error text (OutOfMemoryException). The earlier ticket, CASSANDRA-15880, is a memory leak in the Cassandra server's CompressedChunkReader, fixed by a code patch i"
+    },
+    {
+      "key": "IGNITE-22972",
+      "mapped_to": "IGNITE-17138",
+      "applies": false,
+      "reason": "The two tickets share only the generic Maven compiler error signature, not the same root cause. The new ticket IGNITE-22972 fails to compile because IGNITE-22798 added an abstract method, indexDefinit"
+    },
+    {
+      "key": "SPARK-5821",
+      "mapped_to": "SPARK-4835",
+      "applies": false,
+      "reason": "The signature matches only on the surface. SPARK-4835 is caused by streaming checkpoint recovery: a batch finished successfully but the checkpoint did not record it, so the job reprocesses the batch a"
+    },
+    {
+      "key": "CASSANDRA-19166",
+      "mapped_to": "IGNITE-20062",
+      "applies": false,
+      "reason": "The earlier ticket's known cause/fix is only the placeholder '[Fixed]', so it gives no root-cause detail. Its title places the overflow in Replica#waitForActualState when a peer leaves, which is a dif"
+    },
+    {
+      "key": "AMBARI-13746",
+      "mapped_to": "CASSANDRA-10186",
+      "applies": false,
+      "reason": "The two tickets share only the normalised signature 'KeyError', which is too generic to establish a common root cause. CASSANDRA-10186 is a Windows dtest failure in schema_metadata_test.py, fixed by u"
+    },
+    {
+      "key": "IGNITE-20391",
+      "mapped_to": "FLINK-31268",
+      "applies": false,
+      "reason": "The two tickets share only the surface symptom, a NullPointerException. The earlier ticket FLINK-31268 is caused by OperatorCoordinator.Context#metricGroup returning null after restoring from a savepo"
+    },
+    {
+      "key": "HIVE-11234",
+      "mapped_to": "CASSANDRA-8455",
+      "applies": false,
+      "reason": "The earlier ticket (CASSANDRA-8455) was caused by an ANTLR upgrade to 3.5.2 that missed a backported invalid-token fix, which broke the SyntaxError message snippet. The new ticket (HIVE-11234) is a Hi"
+    },
+    {
+      "key": "KAFKA-5137",
+      "mapped_to": "FLINK-6311",
+      "applies": false,
+      "reason": "The earlier ticket (FLINK-6311) is an NPE in Flink's FlinkKinesisConsumer caused by the consumer being closed before its fields were assigned in run(). The new ticket (KAFKA-5137) concerns Kafka's con"
+    },
+    {
+      "key": "FLINK-2115",
+      "mapped_to": "FLINK-1990",
+      "applies": false,
+      "reason": "The two tickets share only the generic ExpressionException signature, not the same root cause. FLINK-1990 was a parser/keyword problem: the uppercase \"AS\" keyword was rejected in a select expression, "
+    },
+    {
+      "key": "HIVE-10384",
+      "mapped_to": "CASSANDRA-5635",
+      "applies": false,
+      "reason": "The signature match is only superficial: both errors involve a TTransportException. CASSANDRA-5635 is about ThriftServer.stop() hanging forever during shutdown, and its fix (commit 81bf2b08) addresses"
+    },
+    {
+      "key": "FLINK-18746",
+      "mapped_to": "KAFKA-9896",
+      "applies": false,
+      "reason": "The shared signature (AssertionError at Assert.fail) is generic and does not indicate a common root cause. The earlier ticket KAFKA-9896 is a flaky StandbyTaskEOSIntegrationTest whose recorded fix is "
+    },
+    {
+      "key": "KAFKA-4811",
+      "mapped_to": "KAFKA-2730",
+      "applies": false,
+      "reason": "The earlier ticket's fix (set num.replica.fetchers to 1, or apply the patch in PR 416) addresses a problem tied to the number of replica fetchers. KAFKA-4811's root cause is different: the ReplicaFetc"
+    },
+    {
+      "key": "HADOOP-12551",
+      "mapped_to": "HBASE-13651",
+      "applies": false,
+      "reason": "The earlier ticket HBASE-13651's known cause/fix concerns an unstable HBase test (TestCorruptedRegionStoreFile) that was temporarily disabled after a commit on branch 0.98. The new ticket HADOOP-12551"
+    },
+    {
+      "key": "HBASE-25341",
+      "mapped_to": "HBASE-23051",
+      "applies": false,
+      "reason": "The earlier ticket's 'known cause / fix' is only a nightly build report (build #627, -1 overall, jdk8 hadoop results) and does not describe a root cause or fix. Its title, 'Remove unneeded Mockito.moc"
+    },
+    {
+      "key": "HBASE-22649",
+      "mapped_to": "HIVE-18530",
+      "applies": false,
+      "reason": "Both tickets share only the generic symptom 'FileNotFoundException: path is not a file' at INodeFile.valueOf, but the root causes differ. HIVE-18530 is about Hive replication skipping materialized-vie"
+    },
+    {
+      "key": "HDFS-13371",
+      "mapped_to": "FLINK-9035",
+      "applies": false,
+      "reason": "The earlier ticket FLINK-9035 is about State Descriptors having broken hashCode() and equals() implementations, which is unrelated to HDFS. The new ticket HDFS-13371 is caused by a 2.7 NameNode return"
+    },
+    {
+      "key": "HIVE-19454",
+      "mapped_to": "IGNITE-8088",
+      "applies": false,
+      "reason": "The signatures match only at a generic level (AssertionError from Assert.fail). The root causes differ. IGNITE-8088 is a race condition in Apache Ignite where cache proxies are initialized at the end "
+    }
+  ]
+}

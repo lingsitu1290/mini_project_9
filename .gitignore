@@ -1,0 +1,14 @@
+data/raw/
+data/interim/
+data/cache/
+data/*.db
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.coverage
+data/outbox/
+data/index/
+.DS_Store
+*.egg-info/
